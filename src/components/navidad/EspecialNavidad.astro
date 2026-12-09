@@ -1,0 +1,48 @@
+---
+import { WHATSAPP_NAVIDAD } from "../../config/temporada";
+const adornos = [
+  { left: "8%", len: 46, color: "#dc2626", d: "0s" },
+  { left: "22%", len: 78, color: "#fbbf24", d: ".4s" },
+  { left: "78%", len: 60, color: "#fbbf24", d: ".2s" },
+  { left: "91%", len: 34, color: "#dc2626", d: ".6s" },
+];
+---
+<section id="navidad" class="px-4 md:px-8 pb-24" data-reveal>
+  <div class="relative mx-auto max-w-7xl overflow-hidden rounded-panel bg-pine-900 px-6 pt-28 pb-14 md:px-16 md:pt-32 md:pb-16 text-center ring-2 ring-gold-400/60 shadow-2xl">
+    <!-- Adornos colgando -->
+    {adornos.map((a) => (
+      <div class="adorno pointer-events-none absolute top-0 hidden sm:block" style={`left:${a.left};animation-delay:${a.d}`} aria-hidden="true">
+        <span class="block mx-auto w-px bg-gold-400/70" style={`height:${a.len}px`} />
+        <span class="block mx-auto -mt-px h-2 w-3 rounded-sm bg-gold-400" />
+        <span class="block h-9 w-9 rounded-full shadow-lg" style={`background:radial-gradient(circle at 35% 30%, #fff8 0 12%, ${a.color} 40%, #0006 120%)`} />
+      </div>
+    ))}
+    <!-- Brillo de fondo -->
+    <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-gold-400/15 blur-3xl" aria-hidden="true" />
+
+    <p class="relative inline-flex items-center gap-2 rounded-pill border border-gold-400/50 bg-gold-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+      <span aria-hidden="true">★</span> Especial de Navidad <span aria-hidden="true">★</span>
+    </p>
+    <h2 class="relative mt-6 text-4xl md:text-6xl font-black uppercase italic leading-[0.95] tracking-tight !text-white">
+      Esta Navidad, <br class="hidden sm:block" />la lechona la pone <span class="text-brand-500">Tres Cerditos</span>
+    </h2>
+    <p class="relative mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
+      Novenas, Nochebuena, el 31 o el almuerzo de Año Nuevo: lleva a la mesa el sabor de la receta
+      de la familia. Te recomendamos encargar con anticipación para tu reunión.
+    </p>
+    <div class="relative mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href={WHATSAPP_NAVIDAD} target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto rounded-pill bg-brand-600 px-9 py-4 font-black uppercase tracking-tight text-white shadow-lg shadow-brand-700/40 transition hover:bg-brand-500 hover:scale-105">
+        🎄 Encargar para Navidad
+      </a>
+      <a href="#productos" class="w-full sm:w-auto rounded-pill border-2 border-gold-400 px-9 py-4 font-black uppercase tracking-tight text-gold-300 transition hover:bg-gold-400 hover:text-pine-900">
+        Ver el menú
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .adorno { transform-origin: top center; animation: mecer 3.2s ease-in-out infinite alternate; }
+  @keyframes mecer { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  @media (prefers-reduced-motion: reduce) { .adorno { animation: none; } }
+</style>

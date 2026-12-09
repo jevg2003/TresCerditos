@@ -1,4 +1,17 @@
+---
+import { NAVIDAD } from "../config/temporada";
+---
 <footer id="contacto" class="bg-zinc-950 text-white py-16 rounded-t-panel">
+  {NAVIDAD && (
+    <div class="mx-auto max-w-7xl px-6 mb-14">
+      <div class="rounded-panel border border-gold-400/40 bg-gradient-to-r from-brand-700/40 via-pine-900/60 to-brand-700/40 px-6 py-8 text-center">
+        <p class="font-display text-2xl md:text-4xl font-black uppercase italic tracking-tight text-white">
+          ¡Feliz Navidad <span class="text-gold-300">y próspero Año Nuevo!</span>
+        </p>
+        <p class="mt-2 text-zinc-300">Gracias por compartir tus celebraciones con nosotros. De nuestra familia a la tuya. 🎄</p>
+      </div>
+    </div>
+  )}
   <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 md:grid-cols-12">
     <div class="md:col-span-5">
       <h3 class="text-3xl font-semibold mb-6 text-white">
