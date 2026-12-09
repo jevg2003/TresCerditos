@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import heroImage from "../assets/images/imagen-01.jpg";
+import { NAVIDAD, WHATSAPP_NAVIDAD } from "../config/temporada";
 ---
 
 <section id="inicio" class="relative h-screen w-full overflow-hidden">
@@ -21,6 +22,11 @@ import heroImage from "../assets/images/imagen-01.jpg";
   >
     <div class="container mx-auto px-6 md:px-12">
       <div class="max-w-2xl space-y-4 md:space-y-6">
+        {NAVIDAD && (
+          <p class="inline-flex items-center gap-2 rounded-pill border border-gold-400/60 bg-black/40 backdrop-blur px-4 py-1.5 text-xs md:text-sm font-bold uppercase tracking-[0.18em] text-gold-300">
+            <span aria-hidden="true">🎄</span> Temporada navideña
+          </p>
+        )}
 
         <h1
           class="text-4xl sm:text-6xl md:text-8xl font-black text-white leading-[0.95] md:leading-[0.9] uppercase italic"
@@ -32,8 +38,9 @@ import heroImage from "../assets/images/imagen-01.jpg";
         <p
           class="text-gray-300 text-base md:text-xl font-light max-w-lg leading-relaxed"
         >
-          Llevamos el sabor de nuestra receta tradicional secreta de la
-          familia a tu mesa.
+          {NAVIDAD
+            ? "Esta Navidad, lleva a tu mesa el sabor de nuestra receta tradicional secreta de la familia."
+            : "Llevamos el sabor de nuestra receta tradicional secreta de la familia a tu mesa."}
         </p>
 
         <div class="flex flex-wrap gap-4 pt-2 md:pt-4">
@@ -43,6 +50,16 @@ import heroImage from "../assets/images/imagen-01.jpg";
           >
             Ver el menú
           </a>
+          {NAVIDAD && (
+            <a
+              href={WHATSAPP_NAVIDAD}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto border-2 border-gold-400 text-gold-300 hover:bg-gold-400 hover:text-pine-900 px-10 py-4 rounded-full font-black text-center transition uppercase tracking-tighter md:tracking-normal"
+            >
+              Encarga para Navidad
+            </a>
+          )}
         </div>
       </div>
     </div>

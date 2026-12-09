@@ -8,6 +8,7 @@ import img02 from "../assets/images/imagen-02.jpg";
 import img40 from "../assets/images/imagen-40.jpeg";
 import img24 from "../assets/images/imagen-24.jpg";
 import img26 from "../assets/images/imagen-43.jpg";
+import { NAVIDAD } from "../config/temporada";
 
 interface Producto {
   nombre: string;
@@ -58,6 +59,9 @@ const productos: Producto[] = [
       <h2 class="text-4xl md:text-6xl font-bold uppercase tracking-tight">
         Nuestros <span class="text-brand-600">Manjares</span>
       </h2>
+      {NAVIDAD && (
+        <p class="mt-4 text-lg text-ink-500">Los sabores que no pueden faltar en tu cena de Nochebuena y Año Nuevo.</p>
+      )}
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-4 md:gap-6">
       {
@@ -83,8 +87,8 @@ const productos: Producto[] = [
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                 <div class="relative z-10 p-8 md:p-10">
-                  <p class="mb-3 inline-block rounded-pill bg-brand-600 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
-                    El clásico de la casa
+                  <p class:list={["mb-3 inline-block rounded-pill px-3 py-1 text-[11px] font-bold uppercase tracking-widest", NAVIDAD ? "bg-gold-400 text-pine-900" : "bg-brand-600 text-white"]}>
+                    {NAVIDAD ? "★ La estrella de la Navidad" : "El clásico de la casa"}
                   </p>
                   <h3 class="font-display text-3xl md:text-4xl font-semibold text-white">{p.nombre}</h3>
                   <p class="mt-3 max-w-md leading-relaxed text-white/85">{p.desc}</p>

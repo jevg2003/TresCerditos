@@ -9,6 +9,9 @@ import Testimonials from "../components/Testimonials.astro";
 import Footer from "../components/Footer.astro";
 import ContactFab from "../components/ContactFab.astro";
 import Location from "../components/Location.astro";
+import Nieve from "../components/navidad/Nieve.astro";
+import EspecialNavidad from "../components/navidad/EspecialNavidad.astro";
+import { NAVIDAD } from "../config/temporada";
 import "../styles/global.css";
 ---
 
@@ -18,12 +21,14 @@ import "../styles/global.css";
   <main id="main-content" class="w-full pb-20">
     <Hero />
     <Products />
+    {NAVIDAD && <EspecialNavidad />}
     <Mission />
     <Gallery />
     <Testimonials />
     <Location />
   </main>
 
+  {NAVIDAD && <Nieve />}
   <ContactFab />
   <Footer />
 </Layout>

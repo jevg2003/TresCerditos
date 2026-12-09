@@ -8,6 +8,12 @@
   --color-brand-600: oklch(0.577 0.245 27.325);
   --color-brand-700: oklch(0.505 0.213 27.518);
 
+  /* Navidad — dorado y verde pino para la temporada. */
+  --color-gold-300: oklch(0.879 0.169 91.605);
+  --color-gold-400: oklch(0.828 0.189 84.429);
+  --color-pine-700: oklch(0.42 0.09 155);
+  --color-pine-900: oklch(0.27 0.06 158);
+
   /* Ink — text. Warmer than zinc; reads as food, not SaaS. */
   --color-ink-900: oklch(0.216 0.006 56.043);
   --color-ink-700: oklch(0.374 0.010 67.558);
